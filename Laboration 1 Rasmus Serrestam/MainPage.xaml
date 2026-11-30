@@ -5,7 +5,7 @@
              Title="Laboration 1 Rasmus Serrestam">
 
     <Grid Padding="20"
-          RowDefinitions="Auto,*"
+          RowDefinitions="Auto,Auto,Auto,*"
           RowSpacing="15">
 
         <!-- Rubrik -->
@@ -16,11 +16,48 @@
             FontAttributes="Bold"
             HorizontalOptions="Center" />
 
+        <!-- Filtrera efter skick -->
+        <Picker
+            Grid.Row="1"
+            Title="Välj skick"
+            ItemsSource="{Binding Conditions}"
+            ItemDisplayBinding="{Binding Name}"
+            SelectedItem="{Binding SelectedCondition}" />
+
+        <!-- Favoriter och återställ filter -->
+        <Grid Grid.Row="2"
+              ColumnDefinitions="*,Auto"
+              ColumnSpacing="10">
+
+            <HorizontalStackLayout
+                Grid.Column="0"
+                Spacing="10"
+                VerticalOptions="Center">
+
+                <Label
+                    Text="Visa endast favoriter"
+                    VerticalOptions="Center" />
+
+                <Switch
+                    IsToggled="{Binding ShowFavoritesOnly}"
+                    VerticalOptions="Center" />
+
+            </HorizontalStackLayout>
+
+            <Button
+                Grid.Column="1"
+                Text="Återställ filter"
+                Command="{Binding ResetFiltersCommand}"
+                FontSize="12"
+                Padding="10,5" />
+
+        </Grid>
+
         <!-- Produktlista -->
         <CollectionView
-            Grid.Row="1"
+            Grid.Row="3"
             ItemsSource="{Binding Items}"
-            SelectionMode="Single"
+            SelectionMode="None"
             SelectionChangedCommand="{Binding SelectItemCommand}"
             SelectionChangedCommandParameter="{Binding SelectedItem, Source={RelativeSource Self}}">
 
@@ -39,31 +76,51 @@
                         Stroke="LightGray"
                         StrokeThickness="1"
                         StrokeShape="RoundRectangle 10">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer
+                            Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.SelectItemCommand}"
+                            CommandParameter="{Binding .}" />
+                        </Border.GestureRecognizers>
 
-                        <VerticalStackLayout Spacing="5">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
 
+                            <!-- Produktinformation -->
+                            <VerticalStackLayout Grid.Column="0" Spacing="5">
+
+                                <Label Text="{Binding Title}" FontSize="18" FontAttributes="Bold" />
+
+                                <Label Text="{Binding Price, StringFormat='{0:N2} kr'}" FontSize="16" />
+
+                                <Label Text="{Binding Condition.Name}" FontSize="14" TextColor="Gray" />
+
+                            </VerticalStackLayout>
+
+                            <!-- Favorithjärta -->
+                            <!-- Favorithjärta: rött = favorit, grått = inte favorit -->
                             <Label
-                                Text="{Binding Title}"
-                                FontSize="18"
-                                FontAttributes="Bold" />
+                                Grid.Column="1"
+                                Text="&#x2665;&#xFE0E;"
+                                FontSize="32"
+                                TextColor="Gray"
+                                VerticalOptions="Start">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding IsFavorite}" Value="True">
+                                        <Setter Property="TextColor" Value="Red" />
+                                    </DataTrigger>
+                                </Label.Triggers>
 
-                            <Label
-                                Text="{Binding Price, StringFormat='{0:N2} kr'}"
-                                FontSize="16" />
-
-                            <Label
-                                Text="{Binding Condition.Name}"
-                                FontSize="14"
-                                TextColor="Gray" />
-
-                        </VerticalStackLayout>
-
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ToggleFavoriteCommand}"
+                                    CommandParameter="{Binding .}" />
+                                </Label.GestureRecognizers>
+                            </Label>
+                            
+                        </Grid>
                     </Border>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
-
         </CollectionView>
-
     </Grid>
 
 </ContentPage>

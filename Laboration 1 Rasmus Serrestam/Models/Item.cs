@@ -37,11 +37,11 @@ public class Item : INotifyPropertyChanged
         get => _isFavorite;
         set
         {
-            if (_isFavorite != value)
-            {
-                _isFavorite = value;
-                OnPropertyChanged();
-            }
+            if (_isFavorite == value)
+                return;
+
+            _isFavorite = value;
+            OnPropertyChanged();
         }
     }
 

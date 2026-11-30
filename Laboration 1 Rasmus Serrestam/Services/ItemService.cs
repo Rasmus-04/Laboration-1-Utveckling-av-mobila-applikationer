@@ -77,5 +77,12 @@ namespace Laboration_1_Rasmus_Serrestam.Services
                 await context.SaveChangesAsync();
             }
         }
+
+        public async Task<List<ItemCondition>> GetAllConditionsAsync()
+        {
+            await using var context = await _contextFactory.CreateDbContextAsync();
+
+            return await context.ItemConditions.ToListAsync();
+        }
     }
 }
