@@ -31,7 +31,9 @@ namespace Laboration_1_Rasmus_Serrestam
             builder.Services.AddDbContextFactory<ApplicationDbContext>(options => options.UseSqlite($"Data Source={databasePath}"));
 
             builder.Services.AddSingleton<DatabaseInitializer>();
+
             builder.Services.AddTransient<ItemService>();
+            builder.Services.AddSingleton<FavoriteService>();
 
             builder.Services.AddTransient<AppShell>();
 

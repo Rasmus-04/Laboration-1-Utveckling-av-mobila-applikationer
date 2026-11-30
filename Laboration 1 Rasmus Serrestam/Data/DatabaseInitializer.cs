@@ -34,7 +34,10 @@ public class DatabaseInitializer
             new() { Id = 4, Name = "Poor" }
         };
 
-        context.ItemConditions.AddRange(conditions);
+        if (!await context.ItemConditions.AnyAsync())
+        {
+            context.ItemConditions.AddRange(conditions);
+        }
 
         var items = new List<Item>
         {

@@ -4,17 +4,25 @@
              x:Class="Laboration_1_Rasmus_Serrestam.MainPage"
              Title="Laboration 1 Rasmus Serrestam">
 
-    <VerticalStackLayout Padding="20" Spacing="15">
+    <Grid Padding="20"
+          RowDefinitions="Auto,*"
+          RowSpacing="15">
 
+        <!-- Rubrik -->
         <Label
+            Grid.Row="0"
             Text="Marketplace"
             FontSize="28"
             FontAttributes="Bold"
             HorizontalOptions="Center" />
 
-        <CollectionView ItemsSource="{Binding Items}" SelectionMode="Single" 
-                        SelectionChangedCommand="{Binding SelectItemCommand}"
-                        SelectionChangedCommandParameter="{Binding SelectedItem, Source={RelativeSource Self}}">
+        <!-- Produktlista -->
+        <CollectionView
+            Grid.Row="1"
+            ItemsSource="{Binding Items}"
+            SelectionMode="Single"
+            SelectionChangedCommand="{Binding SelectItemCommand}"
+            SelectionChangedCommandParameter="{Binding SelectedItem, Source={RelativeSource Self}}">
 
             <CollectionView.EmptyView>
                 <Label
@@ -56,6 +64,6 @@
 
         </CollectionView>
 
-    </VerticalStackLayout>
+    </Grid>
 
 </ContentPage>
