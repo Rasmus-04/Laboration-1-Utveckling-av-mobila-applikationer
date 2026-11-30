@@ -5,7 +5,7 @@
              Title="Laboration 1 Rasmus Serrestam">
 
     <Grid Padding="20"
-          RowDefinitions="Auto,Auto,Auto,*"
+          RowDefinitions="Auto,Auto,Auto,Auto,*"
           RowSpacing="15">
 
         <!-- Rubrik -->
@@ -16,16 +16,24 @@
             FontAttributes="Bold"
             HorizontalOptions="Center" />
 
+        <Button
+            Grid.Row="1"
+            Text=" + Lägg till produkt"
+            Command="{Binding AddItemCommand}"
+            BackgroundColor="#3478C9"
+            TextColor="White"
+            HeightRequest="45" />
+
         <!-- Filtrera efter skick -->
         <Picker
-            Grid.Row="1"
+            Grid.Row="2"
             Title="Välj skick"
             ItemsSource="{Binding Conditions}"
             ItemDisplayBinding="{Binding Name}"
             SelectedItem="{Binding SelectedCondition}" />
 
         <!-- Favoriter och återställ filter -->
-        <Grid Grid.Row="2"
+        <Grid Grid.Row="3"
               ColumnDefinitions="*,Auto"
               ColumnSpacing="10">
 
@@ -55,7 +63,7 @@
 
         <!-- Produktlista -->
         <CollectionView
-            Grid.Row="3"
+            Grid.Row="4"
             ItemsSource="{Binding Items}"
             SelectionMode="None"
             SelectionChangedCommand="{Binding SelectItemCommand}"

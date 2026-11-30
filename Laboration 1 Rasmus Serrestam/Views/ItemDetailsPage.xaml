@@ -70,6 +70,14 @@
                 BackgroundColor="#3478C9"
                 TextColor="White" />
 
+            <!-- Redigera produkt -->
+
+            <Button
+                Text="Redigera produkt"
+                Command="{Binding EditItemCommand}"
+                BackgroundColor="#E8A838"
+                TextColor="Black" />
+            
             <!-- Ta bort produkt -->
 
             <Button

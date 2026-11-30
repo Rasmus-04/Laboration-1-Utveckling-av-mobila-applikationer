@@ -58,6 +58,8 @@ namespace Laboration_1_Rasmus_Serrestam.ViewModels
         public ICommand ResetFiltersCommand { get; }
         public ICommand ToggleFavoriteCommand { get; }
 
+        public ICommand AddItemCommand { get; }
+
         public MainPageViewModel(ItemService itemService, FavoriteService favoriteService)
         {
             _itemService = itemService;
@@ -68,6 +70,7 @@ namespace Laboration_1_Rasmus_Serrestam.ViewModels
             SelectItemCommand = new Command<Item>(async (item) => await SelectItemAsync(item));
             ResetFiltersCommand = new Command(ResetFilters);
             ToggleFavoriteCommand = new Command<Item>(ToggleFavorite);
+            AddItemCommand = new Command(async () => await AddItemAsync());
         }
 
         public async Task LoadItemsAsync()
@@ -116,6 +119,11 @@ namespace Laboration_1_Rasmus_Serrestam.ViewModels
             {
                 IsBusy = false;
             }
+        }
+
+        private async Task AddItemAsync()
+        {
+            await Shell.Current.GoToAsync("AddEditItemPage");
         }
 
         private void ApplyFilters()

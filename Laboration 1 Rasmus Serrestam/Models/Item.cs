@@ -6,16 +6,15 @@ using System.Runtime.CompilerServices;
 namespace Laboration_1_Rasmus_Serrestam.Models;
 
 public class Item : INotifyPropertyChanged
-{
-    [Key]
-    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+{[Key]
+[DatabaseGenerated(DatabaseGeneratedOption.Identity)]
     public int Id { get; set; }
 
     [Required]
-    [StringLength(100)]
+    [StringLength(100, ErrorMessage = "Titeln måste ges och vara mellan 2 och 100 tecken.")]
     public string Title { get; set; } = string.Empty;
 
-    [Range(typeof(decimal), "0.01", "999999999")]
+    [Range(typeof(decimal), "0.01", "999999999", ErrorMessage = "Priset måste vara minst {1} kr och får inte överstiga {2} kr.")]
     public decimal Price { get; set; }
 
     public int ConditionId { get; set; }
@@ -23,12 +22,12 @@ public class Item : INotifyPropertyChanged
     public ItemCondition Condition { get; set; } = null!;
 
     [Required]
-    [StringLength(2000)]
+    [StringLength(2000, ErrorMessage = "Beskrivningen måste ges och vara mellan 2 och 2000 tecken.")]
     public string Description { get; set; } = string.Empty;
 
     [Required]
     [EmailAddress]
-    [StringLength(254)]
+    [StringLength(254, ErrorMessage = "E-postadressen måste vara giltig.")]
     public string SellerEmail { get; set; } = string.Empty;
 
     private bool _isFavorite;

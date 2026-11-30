@@ -31,6 +31,7 @@ namespace Laboration_1_Rasmus_Serrestam.ViewModels
         public ICommand ToggleFavoriteCommand { get; }
         public ICommand ContactSellerCommand { get; }
         public ICommand DeleteItemCommand { get; }
+        public ICommand EditItemCommand { get; }
 
         public ItemDetailsViewModel(ItemService itemService, FavoriteService favoriteService)
         {
@@ -40,6 +41,7 @@ namespace Laboration_1_Rasmus_Serrestam.ViewModels
             ToggleFavoriteCommand = new Command(ToggleFavorite);
             ContactSellerCommand = new Command(async () => await ContactSellerAsync());
             DeleteItemCommand = new Command(async () => await DeleteItemAsync());
+            EditItemCommand = new Command(async () => await EditItemAsync());
         }
 
         public void ApplyQueryAttributes(IDictionary<string, object> query)
@@ -48,6 +50,14 @@ namespace Laboration_1_Rasmus_Serrestam.ViewModels
             {
                 _ = LoadItemAsync(itemId);
             }
+        }
+
+        private async Task EditItemAsync()
+        {
+            if (Item == null)
+                return;
+
+            await Shell.Current.GoToAsync($"AddEditItemPage?itemId={Item.Id}");
         }
 
         private async Task LoadItemAsync(int itemId)
