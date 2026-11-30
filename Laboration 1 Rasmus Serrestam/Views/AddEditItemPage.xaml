@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    x:Class="Laboration_1_Rasmus_Serrestam.Views.AddEditItemPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="{Binding PageTitle}">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="25"
+            Spacing="15">
+
+            <!-- Sidrubrik -->
+
+            <Label
+                Text="{Binding PageTitle}"
+                FontSize="28"
+                FontAttributes="Bold"
+                HorizontalOptions="Center" />
+
+            <BoxView
+                HeightRequest="1"
+                Color="LightGray" />
+
+            <!-- Titel -->
+
+            <Label
+                Text="Produktens titel"
+                FontAttributes="Bold" />
+
+            <Entry
+                Placeholder="Exempelvis iPhone 15"
+                Text="{Binding Title}"
+                MaxLength="100" />
+
+            <!-- Pris -->
+
+            <Label
+                Text="Pris (kr)"
+                FontAttributes="Bold" />
+
+            <Entry
+                Placeholder="Ange pris"
+                Text="{Binding Price}"
+                Keyboard="Numeric" />
+
+            <!-- Skick -->
+
+            <Label
+                Text="Produktens skick"
+                FontAttributes="Bold" />
+
+            <Picker
+                Title="Välj skick"
+                ItemsSource="{Binding Conditions}"
+                ItemDisplayBinding="{Binding Name}"
+                SelectedItem="{Binding SelectedCondition}" />
+
+            <!-- Beskrivning -->
+
+            <Label
+                Text="Beskrivning"
+                FontAttributes="Bold" />
+
+            <Editor
+                Placeholder="Beskriv produkten..."
+                Text="{Binding Description}"
+                AutoSize="TextChanges"
+                MinimumHeightRequest="120"
+                MaxLength="2000" />
+
+            <!-- Säljarens e-post -->
+
+            <Label
+                Text="Säljarens e-post"
+                FontAttributes="Bold" />
+
+            <Entry
+                Placeholder="namn@example.com"
+                Text="{Binding SellerEmail}"
+                Keyboard="Email"
+                MaxLength="254" />
+
+            <!-- Felmeddelande -->
+
+            <Label
+                Text="{Binding ErrorMessage}"
+                TextColor="Red"
+                FontSize="14" />
+
+            <!-- Spara -->
+
+            <Button
+                Text="{Binding SaveButtonText}"
+                Command="{Binding SaveCommand}"
+                BackgroundColor="#3478C9"
+                TextColor="White"
+                HeightRequest="50" />
+
+            <!-- Avbryt -->
+
+            <Button
+                Text="Avbryt"
+                Command="{Binding CancelCommand}"
+                BackgroundColor="Gray"
+                TextColor="White"
+                HeightRequest="50" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

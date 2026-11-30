@@ -18,6 +18,7 @@ namespace Laboration_1_Rasmus_Serrestam
 
 
             Routing.RegisterRoute("ItemDetailsPage", typeof(ItemDetailsPage));
+            Routing.RegisterRoute("AddEditItemPage", typeof(AddEditItemPage));
         }
     }
 }

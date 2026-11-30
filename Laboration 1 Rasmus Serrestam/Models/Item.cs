@@ -7,6 +7,8 @@ namespace Laboration_1_Rasmus_Serrestam.Models;
 
 public class Item : INotifyPropertyChanged
 {
+    [Key]
+    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
     public int Id { get; set; }
 
     [Required]
