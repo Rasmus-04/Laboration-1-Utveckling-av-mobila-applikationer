@@ -42,8 +42,7 @@ namespace Laboration_1_Rasmus_Serrestam.Services
 
         public async Task<bool> UpdateItemAsync(Item editedItem)
         {
-            await using var context =
-                await _contextFactory.CreateDbContextAsync();
+            await using var context = await _contextFactory.CreateDbContextAsync();
 
             // Hämta den befintliga produkten.
             var existingItem = await context.Items
