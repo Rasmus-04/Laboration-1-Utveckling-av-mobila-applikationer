@@ -59,7 +59,7 @@
             <Button
                 Text="{Binding FavoriteButtonText}"
                 Command="{Binding ToggleFavoriteCommand}"
-                BackgroundColor="#E8A838"
+                BackgroundColor="{Binding FavoriteButtonColor}"
                 TextColor="Black" />
 
             <!-- Kontakta säljaren -->
@@ -75,7 +75,7 @@
             <Button
                 Text="Redigera produkt"
                 Command="{Binding EditItemCommand}"
-                BackgroundColor="#E8A838"
+                BackgroundColor="#8B5CF6"
                 TextColor="Black" />
             
             <!-- Ta bort produkt -->

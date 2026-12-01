@@ -1,4 +1,5 @@
 ﻿using Laboration_1_Rasmus_Serrestam.Data;
+using Laboration_1_Rasmus_Serrestam.Enums;
 
 namespace Laboration_1_Rasmus_Serrestam;
 
@@ -39,6 +40,9 @@ public partial class App : Application
         {
             await _databaseInitializer.InitializeAsync();
 
+            // Återställ användarens temainställning.
+            LoadThemePreference();
+
             // Visa appens startsida när databasen är klar.
             window.Page = _appShell;
         }
@@ -54,5 +58,22 @@ public partial class App : Application
                 }
             };
         }
+    }
+
+    private void LoadThemePreference()
+    {
+        string savedTheme = Preferences.Get("SelectedTheme", "System");
+
+        if (!Enum.TryParse(savedTheme, out ThemeMode theme) || !Enum.IsDefined(theme))
+            theme = ThemeMode.System;
+        
+
+        UserAppTheme = theme switch
+        {
+            ThemeMode.Dark => AppTheme.Dark,
+            ThemeMode.Light => AppTheme.Light,
+            ThemeMode.System => AppTheme.Unspecified,
+            _ => AppTheme.Unspecified
+        };
     }
 }

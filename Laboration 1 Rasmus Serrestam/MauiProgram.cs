@@ -46,6 +46,11 @@ namespace Laboration_1_Rasmus_Serrestam
             builder.Services.AddTransient<AddEditItemViewModel>();
             builder.Services.AddTransient<AddEditItemPage>();
 
+            builder.Services.AddTransient<SettingsPage>();
+            builder.Services.AddTransient<SettingsPageViewModel>();
+
+            builder.Services.AddTransient<AboutPage>();
+
             return builder.Build();
         }
     }

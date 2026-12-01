@@ -22,11 +22,13 @@ namespace Laboration_1_Rasmus_Serrestam.ViewModels
                 if (SetProperty(ref _item, value))
                 {
                     OnPropertyChanged(nameof(FavoriteButtonText));
+                    OnPropertyChanged(nameof(FavoriteButtonColor));
                 }
             }
         }
 
         public string FavoriteButtonText => Item?.IsFavorite == true ? "Ta bort från favoriter" : "Lägg till som favorit";
+        public Color FavoriteButtonColor => Item?.IsFavorite == true ? Color.FromArgb("#64748B") : Color.FromArgb("#EC4899");
 
         public ICommand ToggleFavoriteCommand { get; }
         public ICommand ContactSellerCommand { get; }
@@ -76,6 +78,7 @@ namespace Laboration_1_Rasmus_Serrestam.ViewModels
 
                 Item.IsFavorite = _favoriteService.IsFavorite(Item.Id);
                 OnPropertyChanged(nameof(FavoriteButtonText));
+                OnPropertyChanged(nameof(FavoriteButtonColor));
             }
             catch (Exception ex)
             {
@@ -91,6 +94,7 @@ namespace Laboration_1_Rasmus_Serrestam.ViewModels
             Item.IsFavorite = _favoriteService.ToggleFavorite(Item.Id);
 
             OnPropertyChanged(nameof(FavoriteButtonText));
+            OnPropertyChanged(nameof(FavoriteButtonColor));
         }
 
         private async Task ContactSellerAsync()
