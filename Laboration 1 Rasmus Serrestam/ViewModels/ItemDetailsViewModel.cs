@@ -21,8 +21,7 @@ namespace Laboration_1_Rasmus_Serrestam.ViewModels
             {
                 if (SetProperty(ref _item, value))
                 {
-                    OnPropertyChanged(nameof(FavoriteButtonText));
-                    OnPropertyChanged(nameof(FavoriteButtonColor));
+                    UpdateFavoriteButton();
                 }
             }
         }
@@ -77,8 +76,7 @@ namespace Laboration_1_Rasmus_Serrestam.ViewModels
                 }
 
                 Item.IsFavorite = _favoriteService.IsFavorite(Item.Id);
-                OnPropertyChanged(nameof(FavoriteButtonText));
-                OnPropertyChanged(nameof(FavoriteButtonColor));
+                UpdateFavoriteButton();
             }
             catch (Exception ex)
             {
@@ -93,8 +91,7 @@ namespace Laboration_1_Rasmus_Serrestam.ViewModels
 
             Item.IsFavorite = _favoriteService.ToggleFavorite(Item.Id);
 
-            OnPropertyChanged(nameof(FavoriteButtonText));
-            OnPropertyChanged(nameof(FavoriteButtonColor));
+            UpdateFavoriteButton();
         }
 
         private async Task ContactSellerAsync()
@@ -160,6 +157,12 @@ namespace Laboration_1_Rasmus_Serrestam.ViewModels
             {
                 await Shell.Current.DisplayAlertAsync("Fel", $"Kunde inte ta bort produkten: {ex.Message}", "OK");
             }
+        }
+
+        private void UpdateFavoriteButton()
+        {
+            OnPropertyChanged(nameof(FavoriteButtonText));
+            OnPropertyChanged(nameof(FavoriteButtonColor));
         }
     }
 }
