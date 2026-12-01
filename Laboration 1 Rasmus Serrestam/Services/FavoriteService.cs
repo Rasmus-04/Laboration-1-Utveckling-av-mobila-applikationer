@@ -16,7 +16,9 @@ namespace Laboration_1_Rasmus_Serrestam.Services
 
             return savedIds
                 .Split(',', StringSplitOptions.RemoveEmptyEntries)
-                .Select(int.Parse)
+                .Select(id => int.TryParse(id, out int result) ? result : (int?)null)
+                .Where(id => id.HasValue)
+                .Select(id => id!.Value)
                 .ToHashSet();
         }
 

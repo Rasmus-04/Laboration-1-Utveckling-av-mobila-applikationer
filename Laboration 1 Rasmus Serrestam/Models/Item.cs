@@ -11,7 +11,7 @@ public class Item : INotifyPropertyChanged
     public int Id { get; set; }
 
     [Required]
-    [StringLength(100, ErrorMessage = "Titeln måste ges och vara mellan 2 och 100 tecken.")]
+    [StringLength(100, MinimumLength = 2, ErrorMessage = "Titeln måste ges och vara mellan 2 och 100 tecken.")]
     public string Title { get; set; } = string.Empty;
 
     [Range(typeof(decimal), "0.01", "999999999", ErrorMessage = "Priset måste vara minst {1} kr och får inte överstiga {2} kr.")]

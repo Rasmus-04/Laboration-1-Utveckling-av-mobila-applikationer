@@ -65,9 +65,7 @@
         <CollectionView
             Grid.Row="4"
             ItemsSource="{Binding Items}"
-            SelectionMode="None"
-            SelectionChangedCommand="{Binding SelectItemCommand}"
-            SelectionChangedCommandParameter="{Binding SelectedItem, Source={RelativeSource Self}}">
+            SelectionMode="None">
 
             <CollectionView.EmptyView>
                 <Label
